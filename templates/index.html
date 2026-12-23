@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block head %}
+<style>
+    .hero {
+        background: linear-gradient(rgba(26, 37, 47, 0.7), rgba(26, 37, 47, 0.7)), 
+                    url("{{ url_for('static', filename='images/BG.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+    }
+    .trust-bar {
+        display: flex;
+        justify-content: space-around;
+        padding: 50px 0;
+        background: white;
+        margin-top: -50px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 10;
+    }
+    .stat h2 { color: var(--accent-orange); font-size: 2.5em; margin-bottom: 5px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h2 style="font-size: 3em;">Building Strong Foundations</h2>
+        <p style="font-size: 1.2em;">Trusted Expertise in Civil Consultancy & Construction</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="trust-bar">
+        <div class="stat"><h2>15+</h2><p>Years Experience</p></div>
+        <div class="stat"><h2>50+</h2><p>Projects Completed</p></div>
+        <div class="stat"><h2>100%</h2><p>Safety Record</p></div>
+    </div>
+
+    <div style="margin-top: 60px; text-align: center;">
+        <h3>Welcome to Vriddhi Constructions</h3>
+        <p>Providing high-quality residential, commercial, and industrial solutions across India.</p>
+    </div>
+</div>
+{% endblock %}
+

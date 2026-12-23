@@ -1,0 +1,157 @@
+/* Color Palette */
+:root {
+    --primary-navy: #1a252f;
+    --accent-orange: #f39c12; 
+    --steel-blue: #2980b9;
+    --light-bg: #f8f9fa;
+    --white: #ffffff;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    background-color: var(--light-bg);
+    color: #333;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    margin-top: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header & Nav */
+header {
+    background: var(--primary-navy);
+    color: var(--white);
+    padding: 20px 0;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo { width: 80px; height: auto; }
+
+nav {
+    background: #34495e;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+nav ul li { display: inline-block; }
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    display: block;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav ul li a:hover { background: var(--accent-orange); }
+
+/* 2-Column Portfolio Grid */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .project-grid { grid-template-columns: 1fr; }
+}
+
+/* Project Card & Hover Effects */
+.image-item {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.image-item:hover { transform: translateY(-10px); }
+
+.img-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 37, 47, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-item:hover .hover-overlay { opacity: 1; }
+.image-item:hover img { transform: scale(1.1); }
+
+.overlay-text {
+    color: var(--accent-orange);
+    border: 2px solid var(--accent-orange);
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.project-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.project-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--primary-navy);
+}
+
+/* Footer */
+footer {
+    background: var(--primary-navy);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 0;
+    border-top: 6px solid var(--accent-orange);
+}
+
+footer a { color: var(--accent-orange); text-decoration: none; font-weight: bold; }
+

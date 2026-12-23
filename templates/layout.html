@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Vriddhi Constructions{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <div class="container logo-area">
+            <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="Logo" class="logo">
+            <h1>Vriddhi <span style="color: #f39c12;">Constructions</span></h1>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('services') }}">Services</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+        </ul>
+    </nav>
+
+    <main style="min-height: 70vh;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Vriddhi Constructions & Civil Consultancy | All Rights Reserved</p>
+            <p>
+                Email: <a href="mailto:constructionsvriddhi@gmail.com?subject=Construction%20Inquiry">constructionsvriddhi@gmail.com</a> 
+                | Phone: <a href="tel:+919980280116">+91-9980-28-0116</a>
+            </p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-image" id="expanded-img">
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <style>
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox-image { max-width: 90%; max-height: 80%; border: 4px solid #fff; }
+        #lightbox-caption { margin-top: 20px; color: #f39c12; font-size: 1.5rem; font-weight: bold; }
+        .close-lightbox { position: absolute; top: 30px; right: 50px; color: white; font-size: 50px; cursor: pointer; }
+    </style>
+
+    <script>
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            const title = element.querySelector('.project-title').innerText;
+            document.getElementById('expanded-img').src = imgSrc;
+            document.getElementById('lightbox-caption').innerText = title;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+

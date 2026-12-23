@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 style="border-left: 5px solid var(--accent-orange); padding-left: 15px; margin-bottom: 30px;">Our Portfolio</h2>
+    
+    <div class="project-grid">
+        <div class="image-item" onclick="openLightbox(this)">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='images/BG.jpg') }}" alt="Mangalore">
+                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
+            </div>
+            <div class="project-info"><p class="project-title">Mangalore Residential Building</p></div>
+        </div>
+        
+        <div class="image-item" onclick="openLightbox(this)">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='images/Image2.jpeg') }}" alt="Shivamoga">
+                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
+            </div>
+            <div class="project-info"><p class="project-title">Shivamoga Residential Building</p></div>
+        </div>
+
+        <div class="image-item" onclick="openLightbox(this)">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='images/Image1.jpeg') }}" alt="Madikeri">
+                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
+            </div>
+            <div class="project-info"><p class="project-title">Madikeri Project - Phase 1</p></div>
+        </div>
+
+        <div class="image-item" onclick="openLightbox(this)">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='images/Image5.jpeg') }}" alt="Virajpete">
+                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
+            </div>
+            <div class="project-info"><p class="project-title">Virajpete Industrial Warehouse</p></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
