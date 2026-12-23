@@ -1,0 +1,113 @@
+# Vriddhi Constructions Website
+
+A Flask web application for Vriddhi Constructions & Civil Consultancy, deployed on an Ubuntu server using Gunicorn and Nginx.
+
+## 1. Local Setup (macOS)
+
+1. Create and activate a virtual environment:
+   python3 -m venv venv
+   source venv/bin/activate
+
+2. Install dependencies:
+   pip install flask gunicorn
+
+3. Run locally:
+   python app.py
+
+   Visit http://127.0.0.1:5000 in your browser.
+
+## 2. GitHub & SSH Key Setup
+
+1. Generate SSH keys on both the local machine and the Ubuntu server:
+   ssh-keygen -t ed25519 -C "your_email@example.com"
+
+2. Add the public keys (~/.ssh/id_ed25519.pub) to GitHub under Settings -> SSH and GPG keys.
+
+3. Verify authentication:
+   ssh -T git@github.com
+
+4. Initialize and push the project to GitHub:
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin git@github.com:hithaavinash/vriddhi_website.git
+   git push -u origin main
+
+## 3. Ubuntu Server Provisioning
+
+1. Create a non-root sudo user and configure UFW firewall:
+   adduser hitha
+   usermod -aG sudo hitha
+   ufw allow OpenSSH
+   ufw enable
+
+2. Install system packages:
+   sudo apt update
+   sudo apt install -y python3-pip python3-venv git nginx
+
+3. Clone the repository and set up the virtual environment:
+   sudo mkdir -p /var/www
+   sudo chown -R hitha:hitha /var/www
+   cd /var/www
+   git clone git@github.com:hithaavinash/vriddhi_website.git
+   cd vriddhi_website
+
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   deactivate
+
+## 4. Production Deployment (Gunicorn + Nginx)
+
+1. Create systemd service (/etc/systemd/system/vriddhi.service):
+
+   [Unit]
+   Description=Gunicorn instance to serve vriddhi_website
+   After=network.target
+
+   [Service]
+   User=hitha
+   Group=www-data
+   WorkingDirectory=/var/www/vriddhi_website
+   Environment="PATH=/var/www/vriddhi_website/venv/bin"
+   ExecStart=/var/www/vriddhi_website/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+
+   [Install]
+   WantedBy=multi-user.target
+
+2. Enable and start Gunicorn:
+   sudo systemctl start vriddhi
+   sudo systemctl enable vriddhi
+
+3. Create Nginx reverse proxy (/etc/nginx/sites-available/vriddhi):
+
+   server {
+       listen 80;
+       server_name 139.84.156.51;
+
+       location / {
+           proxy_pass http://127.0.0.1:8000;
+           proxy_set_header Host $host;
+           proxy_set_header X-Real-IP $remote_addr;
+       }
+   }
+
+4. Activate the site and allow HTTP/HTTPS traffic:
+   sudo ln -s /etc/nginx/sites-available/vriddhi /etc/nginx/sites-enabled
+   sudo rm -f /etc/nginx/sites-enabled/default
+   sudo nginx -t
+   sudo systemctl restart nginx
+   sudo ufw allow 'Nginx Full'
+
+## 5. Deploying Future Updates
+
+1. Push changes from local machine:
+   git add .
+   git commit -m "Update description"
+   git push
+
+2. Pull and restart on the server:
+   cd /var/www/vriddhi_website
+   git pull
+   sudo systemctl restart vriddhi
