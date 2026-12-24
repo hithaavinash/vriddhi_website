@@ -1,22 +1,53 @@
 {% extends "layout.html" %}
-
+{% from "_icons.html" import icon %}
 {% block title %}About Us - Vriddhi Constructions{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h2>About Us</h2>
-    <p>At Vriddhi Construction, we specialize in delivering high-quality infrastructure projects with a focus on accuracy, transparency, and durability.</p>
+<section class="page-hero">
+    <div class="container">
+        <div class="crumbs"><a href="{{ url_for('home') }}">Home</a> / About</div>
+        <h1>About Vriddhi Constructions</h1>
+        <p>High-quality infrastructure delivered with accuracy, transparency and durability.</p>
+    </div>
+</section>
 
-    <h2>Our Mission</h2>
-    <p>To provide reliable construction solutions that meet client expectations while ensuring safety, sustainability, and accountability.</p>
+<section class="section">
+    <div class="container split">
+        <div class="reveal">
+            <span class="eyebrow">Who we are</span>
+            <h2>Reliable construction, built on trust</h2>
+            <p class="lead">At Vriddhi Construction, we specialize in delivering high-quality infrastructure projects with a focus on accuracy, transparency, and durability.</p>
+            <h3>Our mission</h3>
+            <p>To provide reliable construction solutions that meet client expectations while ensuring safety, sustainability, and accountability.</p>
+        </div>
+        <div class="photo-frame reveal">
+            <img src="{{ url_for('static', filename='images/web/Image4.jpg') }}" alt="Residential villa designed by Vriddhi Constructions" loading="lazy">
+            <div class="photo-badge"><strong>15+</strong><span>Years of experience</span></div>
+        </div>
+    </div>
+</section>
 
-    <h2>Our Values</h2>
-    <ul>
-        <li>Commitment to quality and precision</li>
-        <li>Transparency in measurement and billing</li>
-        <li>Fair labor management practices</li>
-        <li>Innovation in construction methods</li>
-    </ul>
-</div>
+<section class="section alt">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our values</span>
+            <h2>What guides every project</h2>
+        </div>
+        <div class="grid grid-4">
+            <div class="card reveal"><div class="icon">{{ icon('shield') }}</div><h3>Quality & precision</h3><p>A commitment to quality in materials, workmanship and finish.</p></div>
+            <div class="card reveal"><div class="icon">{{ icon('eye') }}</div><h3>Transparency</h3><p>Clear measurement and billing, so there are no surprises.</p></div>
+            <div class="card reveal"><div class="icon">{{ icon('users') }}</div><h3>Fair labour</h3><p>Fair labour management practices for a safe, motivated team.</p></div>
+            <div class="card reveal"><div class="icon">{{ icon('spark') }}</div><h3>Innovation</h3><p>Modern construction methods that improve speed and durability.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-band reveal">
+            <div><h2>Let's build something together</h2><p>Talk to our team about your next project.</p></div>
+            <a class="btn" href="{{ url_for('contact') }}">Contact Us</a>
+        </div>
+    </div>
+</section>
 {% endblock %}
-

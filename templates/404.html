@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}Page not found - Vriddhi Constructions{% endblock %}
+{% block content %}
+<section class="notfound container">
+    <div class="big">404</div>
+    <h2>This page is still under construction</h2>
+    <p class="lead">We could not find what you were looking for.</p>
+    <a class="btn btn-primary" href="{{ url_for('home') }}">Back to home</a>
+</section>
+{% endblock %}

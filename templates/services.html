@@ -1,42 +1,50 @@
 {% extends "layout.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Services - Vriddhi Constructions{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h2 style="border-left: 5px solid var(--accent-orange); padding-left: 15px; margin-bottom: 30px;">Our Portfolio</h2>
-    
-    <div class="project-grid">
-        <div class="image-item" onclick="openLightbox(this)">
-            <div class="img-container">
-                <img src="{{ url_for('static', filename='images/BG.jpg') }}" alt="Mangalore">
-                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
-            </div>
-            <div class="project-info"><p class="project-title">Mangalore Residential Building</p></div>
-        </div>
-        
-        <div class="image-item" onclick="openLightbox(this)">
-            <div class="img-container">
-                <img src="{{ url_for('static', filename='images/Image2.jpeg') }}" alt="Shivamoga">
-                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
-            </div>
-            <div class="project-info"><p class="project-title">Shivamoga Residential Building</p></div>
-        </div>
+<section class="page-hero">
+    <div class="container">
+        <div class="crumbs"><a href="{{ url_for('home') }}">Home</a> / Services</div>
+        <h1>Our Services</h1>
+        <p>End-to-end construction and civil consultancy for homes, businesses and industry.</p>
+    </div>
+</section>
 
-        <div class="image-item" onclick="openLightbox(this)">
-            <div class="img-container">
-                <img src="{{ url_for('static', filename='images/Image1.jpeg') }}" alt="Madikeri">
-                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
+<section class="section">
+    <div class="container">
+        <div class="grid grid-4">
+            {% for s in services %}
+            <div class="card reveal">
+                <div class="icon">{{ icon(s.icon) }}</div>
+                <h3>{{ s.title }}</h3>
+                <p>{{ s.text }}</p>
             </div>
-            <div class="project-info"><p class="project-title">Madikeri Project - Phase 1</p></div>
-        </div>
-
-        <div class="image-item" onclick="openLightbox(this)">
-            <div class="img-container">
-                <img src="{{ url_for('static', filename='images/Image5.jpeg') }}" alt="Virajpete">
-                <div class="hover-overlay"><div class="overlay-text">View Project</div></div>
-            </div>
-            <div class="project-info"><p class="project-title">Virajpete Industrial Warehouse</p></div>
+            {% endfor %}
         </div>
     </div>
-</div>
-{% endblock %}
+</section>
 
+<section class="section dark">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our process</span>
+            <h2>From first call to final handover</h2>
+        </div>
+        <div class="steps">
+            {% for title, text in process %}
+            <div class="step reveal"><h3>{{ title }}</h3><p>{{ text }}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-band reveal">
+            <div><h2>Need a quote?</h2><p>Share your requirements and we will respond with a clear estimate.</p></div>
+            <a class="btn" href="{{ url_for('contact') }}">Get a Free Quote</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

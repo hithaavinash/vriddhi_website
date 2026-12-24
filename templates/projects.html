@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block title %}Projects - Vriddhi Constructions{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <div class="crumbs"><a href="{{ url_for('home') }}">Home</a> / Projects</div>
+        <h1>Our Portfolio</h1>
+        <p>A selection of residential, industrial and design projects.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            {% for tag in projects|map(attribute='tag')|unique %}
+            <button class="filter-btn" data-filter="{{ tag }}">{{ tag }}</button>
+            {% endfor %}
+        </div>
+        <div class="gallery">
+            {% for p in projects %}
+            <button class="project reveal" data-tag="{{ p.tag }}" data-title="{{ p.title }}" data-full="{{ url_for('static', filename='images/web/' ~ p.img) }}" aria-label="View {{ p.title }}">
+                <img src="{{ url_for('static', filename='images/web/' ~ p.img) }}" alt="{{ p.title }}" loading="lazy">
+                <span class="cap"><span class="tag">{{ p.tag }}</span><strong>{{ p.title }}</strong></span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

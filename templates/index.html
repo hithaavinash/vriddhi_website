@@ -1,53 +1,108 @@
 {% extends "layout.html" %}
-
-{% block head %}
-<style>
-    .hero {
-        background: linear-gradient(rgba(26, 37, 47, 0.7), rgba(26, 37, 47, 0.7)), 
-                    url("{{ url_for('static', filename='images/BG.jpg') }}");
-        background-size: cover;
-        background-position: center;
-        height: 500px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        text-align: center;
-    }
-    .trust-bar {
-        display: flex;
-        justify-content: space-around;
-        padding: 50px 0;
-        background: white;
-        margin-top: -50px;
-        border-radius: 8px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        position: relative;
-        z-index: 10;
-    }
-    .stat h2 { color: var(--accent-orange); font-size: 2.5em; margin-bottom: 5px; }
-</style>
-{% endblock %}
+{% from "_icons.html" import icon %}
 
 {% block content %}
-<section class="hero">
+<section class="hero" style="--hero-img: url('{{ url_for('static', filename='images/web/BG.jpg') }}')">
     <div class="container">
-        <h2 style="font-size: 3em;">Building Strong Foundations</h2>
-        <p style="font-size: 1.2em;">Trusted Expertise in Civil Consultancy & Construction</p>
+        <span class="eyebrow" style="color: var(--accent)">Civil Construction & Consultancy</span>
+        <h1>Building <em>strong</em> foundations for a better future</h1>
+        <p class="lead">Trusted expertise in residential, commercial and industrial construction, with accuracy, transparency and durability in every project.</p>
+        <div class="hero-cta">
+            <a class="btn btn-primary" href="{{ url_for('contact') }}">Get a Free Quote</a>
+            <a class="btn btn-ghost" href="{{ url_for('projects') }}">View Our Work</a>
+        </div>
+        <div class="badge-row"><span>Transparent billing</span><span>Quality materials</span><span>On-time handover</span></div>
     </div>
 </section>
 
 <div class="container">
-    <div class="trust-bar">
-        <div class="stat"><h2>15+</h2><p>Years Experience</p></div>
-        <div class="stat"><h2>50+</h2><p>Projects Completed</p></div>
-        <div class="stat"><h2>100%</h2><p>Safety Record</p></div>
-    </div>
-
-    <div style="margin-top: 60px; text-align: center;">
-        <h3>Welcome to Vriddhi Constructions</h3>
-        <p>Providing high-quality residential, commercial, and industrial solutions across India.</p>
+    <div class="stats reveal">
+        <div class="stat"><strong><span data-count="15">15</span><i>+</i></strong><span>Years of experience</span></div>
+        <div class="stat"><strong><span data-count="25">25</span><i>+</i></strong><span>Projects completed</span></div>
+        <div class="stat"><strong><span data-count="100">100</span><i>%</i></strong><span>Safety record</span></div>
     </div>
 </div>
-{% endblock %}
 
+<section class="section">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">What we do</span>
+            <h2>Construction solutions for every need</h2>
+            <p class="lead">Residential, commercial and industrial, from the first consultation to the final handover.</p>
+        </div>
+        <div class="grid grid-4">
+            {% for s in services %}
+            <div class="card reveal">
+                <div class="icon">{{ icon(s.icon) }}</div>
+                <h3>{{ s.title }}</h3>
+                <p>{{ s.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container split">
+        <div class="photo-frame reveal">
+            <img src="{{ url_for('static', filename='images/web/Image3.jpg') }}" alt="Apartment building designed by Vriddhi Constructions" loading="lazy">
+        </div>
+        <div class="reveal">
+            <span class="eyebrow">Why Vriddhi</span>
+            <h2>Precision you can measure, honesty you can bill</h2>
+            <p class="lead">We focus on accuracy, transparency and durability in everything we build.</p>
+            <ul class="checks">
+                <li><strong>Transparent measurement & billing</strong>: you always know what you are paying for.</li>
+                <li><strong>Commitment to quality</strong>: precise workmanship and carefully chosen materials.</li>
+                <li><strong>Fair labour practices</strong>: a safe, well-managed site and team.</li>
+                <li><strong>Innovative methods</strong>: modern techniques that keep projects efficient and durable.</li>
+            </ul>
+            <a class="btn btn-outline" href="{{ url_for('about') }}">More about us</a>
+        </div>
+    </div>
+</section>
+
+<section class="section dark">
+    <div class="container">
+        <div class="section-head center reveal">
+            <span class="eyebrow">How we work</span>
+            <h2>A simple, clear process</h2>
+        </div>
+        <div class="steps">
+            {% for title, text in process %}
+            <div class="step reveal"><h3>{{ title }}</h3><p>{{ text }}</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Featured work</span>
+            <h2>Recent projects</h2>
+        </div>
+        <div class="gallery">
+            {% for p in projects %}
+            <button class="project reveal" data-tag="{{ p.tag }}" data-title="{{ p.title }}" data-full="{{ url_for('static', filename='images/web/' ~ p.img) }}" aria-label="View {{ p.title }}">
+                <img src="{{ url_for('static', filename='images/web/' ~ p.img) }}" alt="{{ p.title }}" loading="lazy">
+                <span class="cap"><span class="tag">{{ p.tag }}</span><strong>{{ p.title }}</strong></span>
+            </button>
+            {% endfor %}
+        </div>
+        <p style="margin-top: 32px"><a class="btn btn-outline" href="{{ url_for('projects') }}">See all projects</a></p>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 0">
+    <div class="container">
+        <div class="cta-band reveal">
+            <div>
+                <h2>Planning a project?</h2>
+                <p>Tell us about your plot and requirements. We will get back to you with a clear estimate.</p>
+            </div>
+            <a class="btn" href="{{ url_for('contact') }}">Request a Quote</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

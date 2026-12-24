@@ -88,6 +88,9 @@ A Flask web application for Vriddhi Constructions & Civil Consultancy, deployed 
    Group=www-data
    WorkingDirectory=/var/www/vriddhi_website
    Environment="PATH=/var/www/vriddhi_website/venv/bin"
+   Environment="SECRET_KEY=<long-random-string>"
+   Environment="SMTP_USER=constructionsvriddhi@gmail.com"
+   Environment="SMTP_PASSWORD=<gmail-app-password>"
    ExecStart=/var/www/vriddhi_website/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
 
    [Install]
@@ -138,3 +141,21 @@ A Flask web application for Vriddhi Constructions & Civil Consultancy, deployed 
    git pull
    sudo systemctl restart vriddhi
    ```
+
+## 6. Contact-form emails
+
+Enquiries from `/contact` are saved to `instance/enquiries.jsonl` **and** emailed to
+`constructionsvriddhi@gmail.com` (override with `MAIL_TO`). Sending uses Gmail SMTP and needs:
+
+| Variable | Value |
+|---|---|
+| `SMTP_USER` | the Gmail address that sends the mail |
+| `SMTP_PASSWORD` | a Gmail **App Password** (not the normal password) |
+| `SMTP_HOST` / `SMTP_PORT` | optional, default `smtp.gmail.com` / `587` |
+| `MAIL_TO` | optional, default the company email |
+
+Create an App Password: Google Account -> Security -> turn on 2-Step Verification ->
+App passwords. Then add the variables to the systemd unit and run
+`sudo systemctl daemon-reload && sudo systemctl restart vriddhi`.
+Without them the enquiry is still saved, and a warning is written to the service log
+(`journalctl -u vriddhi`). Outbound port 587 must be open on the server.
