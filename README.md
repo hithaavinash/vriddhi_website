@@ -159,3 +159,28 @@ App passwords. Then add the variables to the systemd unit and run
 `sudo systemctl daemon-reload && sudo systemctl restart vriddhi`.
 Without them the enquiry is still saved, and a warning is written to the service log
 (`journalctl -u vriddhi`). Outbound port 587 must be open on the server.
+
+
+
+## 7. After any changes in the code :
+1. Connect to Your Server (From Your MacBook)
+
+```
+ssh hitha@139.84.156.51
+```
+
+2. Pull the Changes and Restart the App
+
+Run these commands in your hitha@hitha-server terminal:
+```
+cd /var/www/vriddhi_website
+git pull
+sudo systemctl restart vriddhi
+```
+
+3. Verify It's Running
+
+Check that the Gunicorn service restarted cleanly without errors:
+```
+sudo systemctl status vriddhi
+```
